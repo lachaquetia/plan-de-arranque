@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Arranque · La Chaquetía</title>
+<meta name="description" content="Diccionario técnico, mapa del sistema y plan de ejecución de La Chaquetía. Uso interno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --granate:#780114;
+    --nuez:#FFE000;
+    --ocre:#D46902;
+    --crema:#FAFAF0;
+    --carbon:#2B2B2B;
+    --crema-osc:#F1EFE2;
+    --linea:#E3DFCC;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--crema);
+    color:var(--carbon);
+    font-family:'DM Sans',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{font-family:Rockwell,'Playfair Display',Georgia,serif}
+
+  /* ---------- CABECERA ---------- */
+  header{
+    background:var(--granate);
+    color:var(--crema);
+    padding:56px 20px 130px;
+    position:relative;
+    overflow:hidden;
+  }
+  .header-inner{max-width:860px;margin:0 auto;position:relative;z-index:2}
+  .marca{
+    font-family:Rockwell,'Playfair Display',serif;
+    font-weight:800;
+    font-size:1.05rem;
+    letter-spacing:.02em;
+    color:var(--nuez);
+    display:flex;align-items:center;gap:10px;
+  }
+  .marca .nuez-dot{
+    width:26px;height:20px;border-radius:60% 60% 55% 55%;
+    background:var(--nuez);
+    border:3px solid var(--ocre);
+    display:inline-block;
+  }
+  header h1{
+    font-size:clamp(2rem,5.5vw,3.2rem);
+    font-weight:800;
+    margin-top:26px;
+    line-height:1.12;
+  }
+  header .sub{
+    margin-top:14px;
+    max-width:560px;
+    color:#F3E3C9;
+    font-size:1.02rem;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--nuez);
+    margin-bottom:8px;
+  }
+  /* higo de fondo, muy sutil */
+  header::after{
+    content:"";
+    position:absolute;right:-90px;bottom:-140px;
+    width:380px;height:300px;
+    border-radius:55% 45% 50% 50%;
+    background:radial-gradient(circle at 35% 30%, #8d0f24 0%, #5c0210 70%);
+    opacity:.7;
+  }
+
+  /* ---------- BARRA DE PROGRESO (el casamiento) ---------- */
+  .casamiento{
+    max-width:860px;
+    margin:-70px auto 0;
+    background:var(--crema);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(43,43,43,.10);
+    padding:22px 26px;
+    position:relative;z-index:3;
+  }
+  .casamiento .fila{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  }
+  .casamiento h2{font-size:1.05rem;color:var(--granate)}
+  .casamiento .estado{font-weight:700;color:var(--ocre);font-size:.95rem}
+  .barra{
+    margin-top:12px;height:16px;border-radius:99px;
+    background:var(--crema-osc);
+    border:1px solid var(--linea);
+    overflow:hidden;
+  }
+  .barra .relleno{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--ocre),var(--nuez));
+    border-radius:99px;
+    transition:width .5s ease;
+  }
+  .casamiento .frase{margin-top:10px;font-size:.9rem;color:#6b6656}
+
+  /* ---------- NAV ---------- */
+  nav{
+    max-width:860px;margin:18px auto 0;padding:0 4px;
+    display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  }
+  nav a{
+    text-decoration:none;color:var(--granate);
+    font-size:.85rem;font-weight:700;
+    border:1px solid var(--linea);
+    background:#fff;
+    padding:7px 14px;border-radius:99px;
+    transition:background .15s;
+  }
+  nav a:hover{background:var(--crema-osc)}
+  nav a:focus-visible, .paso-check:focus-visible, details summary:focus-visible{
+    outline:3px solid var(--ocre);outline-offset:2px;
+  }
+
+  main{max-width:860px;margin:0 auto;padding:30px 20px 80px}
+  section{margin-top:64px}
+  .sec-head{border-bottom:3px solid var(--granate);padding-bottom:10px;margin-bottom:24px}
+  .sec-head .eyebrow{color:var(--ocre)}
+  .sec-head h2{font-size:1.7rem;color:var(--granate)}
+  .sec-head p{margin-top:6px;color:#5d5949;max-width:640px}
+
+  /* ---------- DICCIONARIO ---------- */
+  .dicc-grupo{margin-bottom:26px}
+  .dicc-grupo h3{
+    font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ocre);margin-bottom:10px;font-family:'DM Sans',sans-serif;font-weight:700;
+  }
+  details.term{
+    border:1px solid var(--linea);
+    border-radius:10px;
+    background:#fff;
+    margin-bottom:8px;
+    overflow:hidden;
+  }
+  details.term summary{
+    cursor:pointer;list-style:none;
+    padding:13px 18px;
+    font-weight:700;color:var(--granate);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  details.term summary::-webkit-details-marker{display:none}
+  details.term summary::after{content:"+";color:var(--ocre);font-weight:700;font-size:1.2rem;flex-shrink:0}
+  details.term[open] summary::after{content:"–"}
+  details.term summary .meta{
+    font-size:.72rem;font-weight:700;letter-spacing:.06em;
+    color:#8a8371;text-transform:uppercase;margin-left:auto;
+    padding-right:6px;flex-shrink:0;text-align:right;
+  }
+  details.term .cuerpo{padding:0 18px 16px;color:#4a463a}
+  details.term .cuerpo strong{color:var(--carbon)}
+  .metafora{
+    margin-top:8px;padding:10px 14px;border-left:4px solid var(--nuez);
+    background:var(--crema-osc);border-radius:0 8px 8px 0;font-size:.93rem;
+  }
+
+  /* ---------- MAPA ---------- */
+  .zona{
+    border:1px solid var(--linea);border-radius:12px;background:#fff;
+    padding:20px 22px;margin-bottom:14px;
+    border-left:6px solid var(--ocre);
+  }
+  .zona h3{color:var(--granate);font-size:1.15rem;display:flex;gap:10px;align-items:center}
+  .zona .donde{font-size:.8rem;color:#8a8371;font-family:'DM Sans',sans-serif;font-weight:500}
+  .zona p{margin-top:8px;color:#4a463a;font-size:.95rem}
+  .zona ul{margin:10px 0 0 18px;color:#4a463a;font-size:.93rem}
+  .zona li{margin-bottom:4px}
+  .zona.taller{border-left-color:var(--granate)}
+  .zona.solar{border-left-color:var(--nuez)}
+  .zona.catalogo{border-left-color:#2f7d4f}
+  .clave-mapa{
+    background:var(--carbon);color:var(--crema);
+    border-radius:12px;padding:18px 22px;margin-top:18px;font-size:.95rem;
+  }
+  .clave-mapa strong{color:var(--nuez)}
+
+  /* ---------- PASOS ---------- */
+  .paso{
+    background:#fff;border:1px solid var(--linea);border-radius:14px;
+    margin-bottom:18px;overflow:hidden;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .paso.hecho{border-color:var(--ocre);box-shadow:0 4px 14px rgba(212,105,2,.12)}
+  .paso-top{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:20px 22px 6px;
+  }
+  .paso-check{
+    appearance:none;-webkit-appearance:none;
+    width:32px;height:32px;flex-shrink:0;margin-top:3px;
+    border:3px solid var(--granate);border-radius:9px;background:#fff;
+    cursor:pointer;position:relative;
+  }
+  .paso-check:checked{background:var(--nuez);border-color:var(--ocre)}
+  .paso-check:checked::after{
+    content:"✓";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--granate);font-weight:900;font-size:1.15rem;
+  }
+  .paso-titulo h3{font-size:1.2rem;color:var(--granate)}
+  .paso.hecho .paso-titulo h3{text-decoration:line-through;text-decoration-color:var(--ocre);text-decoration-thickness:2px}
+  .paso-titulo .tags{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 9px;border-radius:99px;background:var(--crema-osc);color:#6b6656;
+  }
+  .tag.tiempo{background:#FDF3D0;color:var(--ocre)}
+  .paso-body{padding:8px 22px 20px 70px;color:#4a463a;font-size:.96rem}
+  .paso-body p{margin-bottom:10px}
+  .paso-body .bloque-como{
+    background:var(--crema-osc);border-radius:10px;padding:14px 16px;margin:10px 0;
+  }
+  .paso-body .bloque-como h4, .victoria h4{
+    font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--ocre);margin-bottom:6px;
+  }
+  .paso-body ol{margin:6px 0 0 20px}
+  .paso-body ol li{margin-bottom:6px}
+  .prompt{
+    display:block;background:var(--carbon);color:#F5F0DC;
+    font-family:ui-monospace,Consolas,monospace;font-size:.85rem;
+    padding:12px 14px;border-radius:8px;margin:8px 0;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .prompt .oro{color:var(--nuez)}
+  .victoria{
+    border-left:4px solid var(--nuez);background:#FFFDF2;
+    padding:12px 16px;border-radius:0 10px 10px 0;margin-top:10px;
+  }
+  @media (max-width:640px){.paso-body{padding-left:22px}}
+
+  /* ---------- DÍA DESPUÉS ---------- */
+  .despues{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linea);border-radius:12px;overflow:hidden;font-size:.93rem}
+  .despues th{background:var(--granate);color:var(--crema);text-align:left;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  .despues td{padding:12px 14px;border-top:1px solid var(--linea);vertical-align:top;color:#4a463a}
+  .despues td:first-child{font-weight:700;color:var(--granate);white-space:nowrap}
+  @media (max-width:640px){
+    .despues, .despues thead, .despues tbody, .despues tr, .despues td, .despues th{display:block}
+    .despues thead{display:none}
+    .despues td:first-child{padding-bottom:0}
+  }
+
+  /* ---------- SIGUIENTE HITO ---------- */
+  .hito{
+    background:var(--granate);color:var(--crema);
+    border-radius:16px;padding:30px 28px;margin-top:20px;
+  }
+  .hito h3{color:var(--nuez);font-size:1.35rem}
+  .hito p{margin-top:10px;color:#F3E3C9;font-size:.98rem;max-width:620px}
+
+  footer{
+    text-align:center;padding:30px 20px 46px;color:#8a8371;font-size:.83rem;
+  }
+  footer .firma{font-family:Rockwell,'Playfair Display',serif;font-weight:800;color:var(--granate)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .barra .relleno{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="marca"><span class="nuez-dot" aria-hidden="true"></span> la chaquetía · documento interno</div>
+    <span class="eyebrow" style="display:block;margin-top:30px">Plan de arranque técnico · Julio 2026</span>
+    <h1>El casamiento empieza<br>por poner la nuez.</h1>
+    <p class="sub">El diccionario, el mapa y los seis pasos que convierten semanas de análisis en un sistema funcionando. Ladrillo a ladrillo, como se hace un chozo que aguante.</p>
+  </div>
+</header>
+
+<div class="casamiento" id="progreso">
+  <div class="fila">
+    <h2>Estado del casamiento</h2>
+    <span class="estado" id="estado-num">0 de 6 pasos</span>
+  </div>
+  <div class="barra" role="progressbar" aria-label="Progreso del plan" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="barra-aria">
+    <div class="relleno" id="barra-relleno"></div>
+  </div>
+  <p class="frase" id="frase-progreso">El higo espera. Marca los pasos según los completes — esta página recuerda tu progreso en este navegador.</p>
+</div>
+
+<nav aria-label="Secciones">
+  <a href="#diccionario">Diccionario</a>
+  <a href="#mapa">El mapa</a>
+  <a href="#plan">Los 6 pasos</a>
+  <a href="#despues">El día después</a>
+  <a href="#hito">Siguiente hito</a>
+</nav>
+
+<main>
+
+<!-- ============ DICCIONARIO ============ -->
+<section id="diccionario">
+  <div class="sec-head">
+    <span class="eyebrow">Parte 1</span>
+    <h2>El diccionario</h2>
+    <p>Todo lo que existe en este mundillo es una de estas cosas. Ante cualquier novedad, dos preguntas: ¿es conocimiento o es conexión/software? ¿Dónde viviría: mi taller, un alquiler o mi solar?</p>
+  </div>
+
+  <div class="dicc-grupo">
+    <h3>Los planos y el código</h3>
+    <details class="term"><summary>GitHub / repo <span class="meta">biblioteca de planos</span></summary>
+      <div class="cuerpo">La biblioteca pública mundial de código. Un <strong>repo</strong> es un plano concreto: el código fuente de un proyecto con sus instrucciones.
+      <div class="metafora">Del plano no vives — hay que construir con él (instalarlo) o dárselo a tu empleado para que lo estudie.</div></div>
+    </details>
+    <details class="term"><summary>Open source <span class="meta">planos públicos</span></summary>
+      <div class="cuerpo">Planos de dominio público: gratis usarlos, el coste es tu tiempo y el terreno donde los levantas. Lo contrario es el <strong>SaaS</strong>: pagar alquiler mensual por usar el edificio de otro (Uniqode, Wati, Airtable).</div>
+    </details>
+    <details class="term"><summary>Programa / aplicación <span class="meta">edificio completo</span></summary>
+      <div class="cuerpo">Software funcional con su propia puerta y habitaciones: lo instalas y lo usas (N8N, Metabase, ComfyUI).</div>
+    </details>
+  </div>
+
+  <div class="dicc-grupo">
+    <h3>El empleado y sus mejoras</h3>
+    <details class="term"><summary>Claude Code <span class="meta">el empleado</span></summary>
+      <div class="cuerpo">Tu empleado programador. Vive en el taller (VS Code o terminal), y ejecuta lo que le pides conversando. Skills, plugins y MCPs son formas de mejorar a <strong>este</strong> empleado.</div>
+    </details>
+    <details class="term"><summary>Skill <span class="meta">manual de oficio</span></summary>
+      <div class="cuerpo">Una carpeta con instrucciones escritas ("cuando diseñes una web, sigue estas reglas"). No es software que corre: es <strong>conocimiento</strong>. El empleado la consulta él solo cuando la tarea encaja con la portada del manual.
+      <div class="metafora">Tú tampoco te lees el manual de Stripe para hacer una factura — solo lo abres cuando toca pagos.</div></div>
+    </details>
+    <details class="term"><summary>Comando /barra <span class="meta">orden directa</span></summary>
+      <div class="cuerpo">Una orden explícita al empleado: <strong>/review</strong>, <strong>/qa</strong>. A diferencia de la skill, solo ocurre si TÚ lo dices. Regla: <em>skill = el agente decide; /comando = tú decides</em>.</div>
+    </details>
+    <details class="term"><summary>Plugin <span class="meta">caja de regalo</span></summary>
+      <div class="cuerpo">El paquete oficial en el que vienen manuales y órdenes juntos. <strong>/plugin install</strong> = abrir la caja y colocar su contenido en la estantería del empleado. Superpowers es un plugin.</div>
+    </details>
+    <details class="term"><summary>MCP (servidor MCP) <span class="meta">manos nuevas</span></summary>
+      <div class="cuerpo">Si la skill es un manual (conocimiento), el MCP son unas <strong>manos nuevas</strong> (conexión). Un cablecito que conecta al empleado con algo externo para poder tocarlo: tu N8N, una base de datos, un navegador. Sin MCP, Claude Code solo toca los archivos de tu ordenador.
+      <div class="metafora">n8n-mcp = el cable que permite a Claude Code meter las manos en tu N8N y construir flujos ahí dentro.</div></div>
+    </details>
+  </div>
+
+  <div class="dicc-grupo">
+    <h3>Cómo se hablan las máquinas</h3>
+    <details class="term"><summary>API <span class="meta">el mostrador</span></summary>
+      <div class="cuerpo">El mostrador de atención de cualquier servicio: la forma en que dos programas se hablan sin humanos. N8N se acerca al mostrador de Stripe y dice "cóbrale 20€ a esta clienta". Casi todo lo que montas es conectar mostradores entre sí.</div>
+    </details>
+    <details class="term"><summary>API key <span class="meta">el carnet</span></summary>
+      <div class="cuerpo">La contraseña larga que te identifica en ese mostrador: "este que pregunta es Javi y tiene permiso". Se guarda en Bitwarden como oro.</div>
+    </details>
+    <details class="term"><summary>Webhook <span class="meta">el timbre</span></summary>
+      <div class="cuerpo">Lo contrario de la API: en vez de ir tú a preguntar, el servicio te llama cuando pasa algo ("¡ha entrado un pedido!"). N8N vive escuchando timbres.</div>
+    </details>
+  </div>
+
+  <div class="dicc-grupo">
+    <h3>El terreno y la infraestructura</h3>
+    <details class="term"><summary>Docker / contenedor <span class="meta">muebles de IKEA</span></summary>
+      <div class="cuerpo">Cada aplicación empaquetada con TODO lo que necesita en una caja estándar; cualquier caja encaja en cualquier estantería. Por eso 20 herramientas conviven en un servidor sin pelearse.</div>
+    </details>
+    <details class="term"><summary>VPS <span class="meta">el solar propio</span></summary>
+      <div class="cuerpo">Un ordenador alquilado en un centro de datos (el tuyo: Hostinger), encendido 24/7, donde levantas los edificios que quieras. Nadie te sube el alquiler por herramienta: tú pones las reglas.</div>
+    </details>
+    <details class="term"><summary>Easypanel <span class="meta">el capataz del solar</span></summary>
+      <div class="cuerpo">Panel visual instalado en tu VPS que coloca las cajas de IKEA por ti: buscas "Metabase", clic, y en 2 minutos hay un edificio nuevo. Tu N8N ya vive ahí colocado por él.</div>
+    </details>
+    <details class="term"><summary>Deploy / Cloudflare Pages <span class="meta">la inauguración</span></summary>
+      <div class="cuerpo">"Deployar" = inaugurar: coger el código del taller y ponerlo en internet con dirección pública. Cloudflare Pages es tu servicio de inauguración gratuito: sube a GitHub → web publicada en minutos.</div>
+    </details>
+  </div>
+
+  <div class="dicc-grupo">
+    <h3>Los datos y el cerebro</h3>
+    <details class="term"><summary>Base de datos / Supabase <span class="meta">el archivo</span></summary>
+      <div class="cuerpo">Donde viven los datos ordenados en tablas: clientas, prendas, reservas. Supabase es tu marca de archivo (con extras: login, API automática). Tu principio: primero se diseña el archivo, luego todo lo demás.</div>
+    </details>
+    <details class="term"><summary>Frontend / backend <span class="meta">tienda y trastienda</span></summary>
+      <div class="cuerpo"><strong>Frontend</strong> = lo que el cliente ve y toca (el panel de Carolina, en Next.js). <strong>Backend</strong> = donde pasan las cosas de verdad (Supabase guardando, N8N moviendo, Claude API pensando).</div>
+    </details>
+    <details class="term"><summary>ERP <span class="meta">oficinas todo-en-uno</span></summary>
+      <div class="cuerpo">Facturación + inventario + clientes + contabilidad bajo un techo (Odoo, Holded, STEL Order). Tú NO construyes ERPs: construyes la capa inteligente que se conecta a su mostrador (API).</div>
+    </details>
+    <details class="term"><summary>LLM / Claude API <span class="meta">el cerebro de alquiler</span></summary>
+      <div class="cuerpo">El mostrador donde tus sistemas van a pedir inteligencia: "resume este audio", "responde a esta clienta". Se paga por uso, céntimos por consulta.
+      <div class="metafora">Es la nuez del casamiento, literalmente.</div></div>
+    </details>
+    <details class="term"><summary>RAG / pgvector <span class="meta">memoria documental</span></summary>
+      <div class="cuerpo">Técnica para que la IA responda consultando TUS documentos reales (el catálogo de Canalla, las tarifas del taller) en vez de inventar. pgvector es el cajón especial dentro de tu Supabase que lo hace posible sin piezas nuevas.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ MAPA ============ -->
+<section id="mapa">
+  <div class="sec-head">
+    <span class="eyebrow">Parte 2</span>
+    <h2>El mapa del edificio</h2>
+    <p>Dónde vive cada cosa que hemos mencionado alguna vez. Cinco zonas, sitio fijo para todo.</p>
+  </div>
+
+  <div class="zona taller">
+    <h3>🔨 El taller <span class="donde">— tu ordenador · donde TÚ trabajas</span></h3>
+    <ul>
+      <li>VS Code + <strong>Claude Code</strong> (el empleado)</li>
+      <li>Sus manuales (skills): frontend-design, web-design-guidelines, ui-ux-pro-max, huashu-design…</li>
+      <li>Sus cajas (plugins): Superpowers, claude-mem</li>
+      <li>Sus cables (MCPs): n8n-mcp, codebase-memory-mcp, Airtable MCP</li>
+      <li>Corel, Obsidian, Bitwarden</li>
+    </ul>
+  </div>
+
+  <div class="zona">
+    <h3>🏬 Locales alquilados <span class="donde">— nube de terceros · usas sin mantener</span></h3>
+    <ul>
+      <li>Claude.ai (estrategia) · Claude API (cerebro de los SIGA)</li>
+      <li>Supabase (archivo) · Cloudflare (inauguraciones, R2) · GitHub (planos)</li>
+      <li>Google: Analytics, Search Console, My Business, Merchant</li>
+      <li>Stripe / MONEI / GoCardless · Airtable · Uniqode · Kimai cloud · ThemeForest · Lovable (de salida)</li>
+    </ul>
+  </div>
+
+  <div class="zona solar">
+    <h3>🏗️ El solar <span class="donde">— tu VPS de Hostinger · tuyo, 24/7</span></h3>
+    <p><strong>Hoy:</strong> Easypanel (capataz) + N8N (el músculo de los SIGA) + Chatwoot cuando toque.</p>
+    <p><strong>Fase VPS (6–8 clientes):</strong> las dos tandas fichadas — Vaultwarden, Uptime Kuma, Metabase, Typebot, Gotenberg, SerpBear, backups (Duplicati día 1)…</p>
+  </div>
+
+  <div class="zona catalogo">
+    <h3>🛍️ El catálogo <span class="donde">— lo que venden tus manos, con tu marca</span></h3>
+    <ul>
+      <li><strong>Capa 1:</strong> HTML/plantilla + Cloudflare + Google + QR</li>
+      <li><strong>Capa 1.5 / 2 (SIGA):</strong> formularios + Supabase + N8N + Claude API + WhatsApp</li>
+      <li><strong>Capa 3:</strong> todo lo anterior + panel Next.js con su nombre (Canalla)</li>
+    </ul>
+  </div>
+
+  <div class="zona" style="border-left-color:#8a8371">
+    <h3>📚 La biblioteca <span class="donde">— conocimiento · no se instala</span></h3>
+    <p>Verifactu, Kit Digital, Schema.org, los 4 libros, los comodines (Odoo, Medusa, LightRAG, Ollama…) y la memoria de Claude.</p>
+  </div>
+
+  <div class="clave-mapa">
+    <strong>La frase clave:</strong> la memoria de Claude es la biblioteca, no la obra. Nada de lo que Claude recuerda ejecuta nada. La obra ocurre cuando abres Claude Code y das órdenes. Este plan existe para cruzar ese puente.
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section id="plan">
+  <div class="sec-head">
+    <span class="eyebrow">Parte 3</span>
+    <h2>Los 6 pasos</h2>
+    <p>Pasos independientes con punto de guardado, como un videojuego. Cada uno se completa solo: haces uno, compruebas la victoria, y paras o sigues. El orden importa; la velocidad no.</p>
+  </div>
+
+  <!-- PASO 1 -->
+  <article class="paso" data-paso="1">
+    <div class="paso-top">
+      <input type="checkbox" class="paso-check" id="p1" aria-label="Marcar paso 1 como completado">
+      <div class="paso-titulo">
+        <h3>1 · Google Search Console</h3>
+        <div class="tags"><span class="tag tiempo">15 min</span><span class="tag">Sin Claude Code</span><span class="tag">Hoy mismo</span></div>
+      </div>
+    </div>
+    <div class="paso-body">
+      <p><strong>Qué es:</strong> el panel gratuito de Google que dice con qué búsquedas encuentran cada web y en qué posición. <strong>Para qué:</strong> alimenta los informes mensuales y la Fuga de Visibilidad con datos de Google de verdad.</p>
+      <div class="bloque-como"><h4>Cómo</h4>
+        <ol>
+          <li>Entra en <strong>search.google.com/search-console</strong> con la cuenta Google de La Chaquetía.</li>
+          <li>"Añadir propiedad" → escribe <strong>mieldeltioarmajano.com</strong>.</li>
+          <li>Verificación por DNS → te dará un código TXT.</li>
+          <li>En Cloudflare, zona DNS del dominio, añade ese registro TXT.</li>
+          <li>Vuelve y pulsa verificar. Repite con la web de Joaquín.</li>
+        </ol>
+      </div>
+      <div class="victoria"><h4>Señal de victoria</h4>En 2–3 días entras y ves las búsquedas reales ("miel de retama", "tarritos boda") con las que llega gente al Tato. Ese pantallazo ES contenido para tu próximo informe.</div>
+    </div>
+  </article>
+
+  <!-- PASO 2 -->
+  <article class="paso" data-paso="2">
+    <div class="paso-top">
+      <input type="checkbox" class="paso-check" id="p2" aria-label="Marcar paso 2 como completado">
+      <div class="paso-titulo">
+        <h3>2 · Kimai cloud (horas por cliente)</h3>
+        <div class="tags"><span class="tag tiempo">15 min de alta</span><span class="tag">+ un hábito</span></div>
+      </div>
+    </div>
+    <div class="paso-body">
+      <p><strong>Qué es:</strong> el fichaje de horas por cliente. <strong>Para qué:</strong> sin horas medidas no hay margen real — empieza hoy, no en la fase VPS.</p>
+      <div class="bloque-como"><h4>Cómo</h4>
+        <ol>
+          <li>Alta en la versión cloud gratuita de Kimai.</li>
+          <li>Crea 4 clientes: Canalla · El Tío Armajano · Joaquín Soler · La Chaquetía interna.</li>
+          <li>App instalada o pestaña fija. Cada vez que trabajes para alguien: <strong>play</strong>.</li>
+        </ol>
+        <p style="margin-top:8px">Sin culpa si un día se olvida — cazar el 80% ya es tener datos que hoy no existen.</p>
+      </div>
+      <div class="victoria"><h4>Señal de victoria</h4>El día 1 del mes que viene miras el reparto de horas y por primera vez sabes cuánto te cuesta Canalla de verdad.</div>
+    </div>
+  </article>
+
+  <!-- PASO 3 -->
+  <article class="paso" data-paso="3">
+    <div class="paso-top">
+      <input type="checkbox" class="paso-check" id="p3" aria-label="Marcar paso 3 como completado">
+      <div class="paso-titulo">
+        <h3>3 · Superpowers (metodología)</h3>
+        <div class="tags"><span class="tag tiempo">5 min</span><span class="tag">Tu primer plugin</span><span class="tag">Clave para el SIGA real</span></div>
+      </div>
+    </div>
+    <div class="paso-body">
+      <p><strong>Qué es:</strong> el plugin oficial de metodología: el empleado pregunta, especifica y planifica ANTES de programar. <strong>Para qué:</strong> es tu propio proceso (escucha → mapa → fases → construcción documentada) impuesto al código. Construir Canalla en serio sin esta disciplina sería vibecoding con corbata.</p>
+      <div class="bloque-como"><h4>Cómo</h4>
+        <p>Abre Claude Code (en cualquier carpeta) y escribe literalmente:</p>
+        <code class="prompt">/plugin install superpowers@claude-plugins-official</code>
+        <p>Confirma lo que pregunte. Ya está, en serio.</p>
+      </div>
+      <div class="victoria"><h4>Señal de victoria</h4>Pídele algo pequeño ("un script que renombre fotos por fecha") y observa cómo, en vez de escupir código, te hace preguntas y enseña el plan primero.</div>
+    </div>
+  </article>
+
+  <!-- PASO 4 -->
+  <article class="paso" data-paso="4">
+    <div class="paso-top">
+      <input type="checkbox" class="paso-check" id="p4" aria-label="Marcar paso 4 como completado">
+      <div class="paso-titulo">
+        <h3>4 · Las dos skills de diseño</h3>
+        <div class="tags"><span class="tag tiempo">10 min</span><span class="tag">Claude Code trabaja para ti</span></div>
+      </div>
+    </div>
+    <div class="paso-body">
+      <p><strong>Qué es:</strong> frontend-design (gusto estético oficial de Anthropic) + web-design-guidelines de Vercel (inspector técnico de 100+ reglas). <strong>Para qué:</strong> tus webs de Capa 1 suben un escalón visual y técnico sin que tú aprendas diseño.</p>
+      <div class="bloque-como"><h4>Cómo — no lo instalas tú; se lo pides al empleado</h4>
+        <code class="prompt">Instálame dos skills a nivel de usuario: <span class="oro">frontend-design</span> desde el repo oficial anthropics/skills de GitHub, y <span class="oro">web-design-guidelines</span> desde el repo de Vercel Labs. Cópialas a mi carpeta de skills y verifica que quedan activas.</code>
+        <p>Él clona, copia y comprueba. Tú miras.</p>
+      </div>
+      <div class="victoria"><h4>Señal de victoria</h4>Pregúntale "¿qué skills tienes disponibles?" y ahí están. Prueba de fuego: pídele una mini landing y nota la diferencia de acabado.</div>
+    </div>
+  </article>
+
+  <!-- PASO 5 -->
+  <article class="paso" data-paso="5">
+    <div class="paso-top">
+      <input type="checkbox" class="paso-check" id="p5" aria-label="Marcar paso 5 como completado">
+      <div class="paso-titulo">
+        <h3>5 · n8n-mcp (la joya de la corona)</h3>
+        <div class="tags"><span class="tag tiempo">20–30 min</span><span class="tag">Nacimiento del SIGA real</span></div>
+      </div>
+    </div>
+    <div class="paso-body">
+      <p><strong>Qué es:</strong> el cable que conecta al empleado con tu N8N del VPS. <strong>Para qué:</strong> a partir de aquí los flujos de los SIGA se construyen conversando — describes el flujo del Tato en castellano y aparece montado en tu N8N.</p>
+      <div class="bloque-como"><h4>Cómo, en dos actos</h4>
+        <ol>
+          <li><strong>El carnet:</strong> entra en tu N8N (Easypanel) → Settings → n8n API → crea una API key → guárdala en Bitwarden bajo "La Chaquetía / N8N".</li>
+          <li><strong>El cable:</strong> en Claude Code, dile:</li>
+        </ol>
+        <code class="prompt">Configúrame el servidor MCP <span class="oro">n8n-mcp</span> del repo czlonkowski/n8n-mcp, conectado a mi N8N en [TU URL] con esta API key: [PEGAR]. Verifica la conexión listando mis workflows.</code>
+      </div>
+      <div class="victoria"><h4>Señal de victoria</h4>Claude Code responde con la lista de tus workflows reales. Ese momento — tu empleado leyendo tu solar — es el nacimiento técnico del SIGA real.</div>
+    </div>
+  </article>
+
+  <!-- PASO 6 -->
+  <article class="paso" data-paso="6">
+    <div class="paso-top">
+      <input type="checkbox" class="paso-check" id="p6" aria-label="Marcar paso 6 como completado">
+      <div class="paso-titulo">
+        <h3>6 · Primer ejercicio real: la web del Tato</h3>
+        <div class="tags"><span class="tag tiempo">1–2 h</span><span class="tag">Cuando apetezca</span><span class="tag">Entregable a cliente</span></div>
+      </div>
+    </div>
+    <div class="paso-body">
+      <p><strong>Qué es:</strong> estrenar el equipamiento con algo real y sin riesgo: las 4 mejoras de mieldeltioarmajano.com. <strong>Para qué:</strong> vivir el flujo completo — Superpowers dirige, las skills cuidan el resultado — y terminar con una mejora ENTREGABLE, no un experimento.</p>
+      <div class="bloque-como"><h4>Las 4 mejoras</h4>
+        <ol>
+          <li>Botón WhatsApp en el hero, repetido al hacer scroll (amarillo nuez).</li>
+          <li>Vídeo de fondo solo en escritorio; imagen estática en móvil.</li>
+          <li>Sección de tarritos/eventos como mini-embudo con formulario corto.</li>
+          <li>Datos estructurados Schema.org: Product + LocalBusiness + Recipe.</li>
+        </ol>
+        <p style="margin-top:8px">Abre Claude Code en la carpeta del repo del Tato, pega las 4 mejoras y deja que Superpowers dirija.</p>
+      </div>
+      <div class="victoria"><h4>Señal de victoria</h4>Web del Tato actualizada en Cloudflare — y tú habiendo vivido el proceso completo que se repetirá con Canalla.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ DÍA DESPUÉS ============ -->
+<section id="despues">
+  <div class="sec-head">
+    <span class="eyebrow">Parte 4</span>
+    <h2>El día después</h2>
+    <p>Qué hace cada pieza cuando tú no miras.</p>
+  </div>
+  <table class="despues">
+    <thead><tr><th>Pieza</th><th>Cómo vive en tu semana</th></tr></thead>
+    <tbody>
+      <tr><td>Search Console</td><td>Trabaja sola, recolecta 24/7. Entras una vez al mes (día de informes) y pescas los datos. Cero mantenimiento.</td></tr>
+      <tr><td>Kimai</td><td>No trabaja sola — es un hábito tuyo (play/stop). Su valor aparece a fin de mes.</td></tr>
+      <tr><td>Superpowers</td><td>Dormido hasta que programas. Se activa solo al detectar que construyes. Notarás que Claude Code "pregunta más y la caga menos".</td></tr>
+      <tr><td>Skills de diseño</td><td>Dormidas hasta que la tarea huele a web o UI. Se despiertan solas.</td></tr>
+      <tr><td>n8n-mcp</td><td>Dormido hasta que hablas de flujos o de N8N. No corre de fondo, no gasta: un cable colgado esperando.</td></tr>
+      <tr><td>Memoria de Claude</td><td>La biblioteca. Guarda mapa, veredictos y pendientes. No ejecuta nada — pero cada conversación retoma desde aquí sin re-explicar.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ HITO ============ -->
+<section id="hito">
+  <div class="sec-head">
+    <span class="eyebrow">Y después de los 6</span>
+    <h2>El siguiente hito</h2>
+  </div>
+  <div class="hito">
+    <h3>Canalla sale de Lovable</h3>
+    <p>Con los pasos 3 y 5 hechos, la siguiente conversación grande es arrancar la migración de Canalla al stack real: GitHub → Cloudflare Pages → Supabase propio, con Superpowers como director de obra y el plan de diez fases ya documentado. Ahí todo esto deja de ser preparación y empieza a ser el negocio.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="firma">la chaquetía</span> · Plan de arranque técnico · Uso interno · lachaquetia@gmail.com<br>
+  Villafranca de los Barros, Badajoz · <em>"Tu negocio tiene historia. Hagámosla visible."</em>
+</footer>
+
+<script>
+(function(){
+  var KEY='chaquetia-plan-v1';
+  var frases=[
+    "El higo espera. Marca los pasos según los completes — esta página recuerda tu progreso en este navegador.",
+    "Primera nuez puesta. El casamiento ha empezado.",
+    "Dos de seis. Los datos ya trabajan para ti.",
+    "Mitad del camino. El empleado ya tiene metodología.",
+    "Cuatro pasos. Tus webs ya no serán genéricas.",
+    "Cinco de seis. Claude Code tiene las manos en tu N8N: el SIGA real ha nacido.",
+    "Casamiento completo. 🍯 Siguiente hito: Canalla sale de Lovable."
+  ];
+  var memoria={}; // respaldo si el navegador bloquea el almacenamiento
+  function cargar(){
+    try{ return JSON.parse(localStorage.getItem(KEY))||{}; }
+    catch(e){ return memoria; }
+  }
+  function guardar(estado){
+    memoria=estado;
+    try{ localStorage.setItem(KEY,JSON.stringify(estado)); }catch(e){}
+  }
+  var checks=document.querySelectorAll('.paso-check');
+  function pintar(){
+    var estado=cargar(), hechos=0;
+    checks.forEach(function(c){
+      var id=c.id;
+      c.checked=!!estado[id];
+      c.closest('.paso').classList.toggle('hecho',c.checked);
+      if(c.checked)hechos++;
+    });
+    var pct=Math.round(hechos/checks.length*100);
+    document.getElementById('barra-relleno').style.width=pct+'%';
+    document.getElementById('estado-num').textContent=hechos+' de '+checks.length+' pasos';
+    document.getElementById('frase-progreso').textContent=frases[hechos]||frases[0];
+    var aria=document.getElementById('barra-aria');
+    aria.setAttribute('aria-valuenow',hechos);
+  }
+  checks.forEach(function(c){
+    c.addEventListener('change',function(){
+      var estado=cargar();
+      estado[c.id]=c.checked;
+      guardar(estado);
+      pintar();
+    });
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
